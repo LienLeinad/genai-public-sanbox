@@ -59,7 +59,7 @@ class ValidIdFileModel(BaseModel):
     expiration_date: Optional[date] = Field(
         ..., description="Date when the ID in the image expires"
     )
-    borrower_address_line_1: Optional[str] = Field(
+    address_line_1: Optional[str] = Field(
         ...,
         description="Permanent or Living Address of the issuant of the file, do not confuse with the address of the business or the name of the employer",
     )
@@ -67,46 +67,56 @@ class ValidIdFileModel(BaseModel):
         ...,
         description="Student ID number of the issuant of the file. This is not to be confused with other ID Numbers like the TIN or SSS number or file numbers. This is the ID number that is assigned to the student by the school or university. Typically this is prefixed by words like 'Student ID' or 'Student No.' or 'ID No.'",
     )
-    borrower_degree: Optional[str] = Field(
+    degree: Optional[str] = Field(
         ...,
         description="Academic degree of the issuant of the file.",
     )
-    borrower_program: Optional[str] = Field(
+    program: Optional[str] = Field(
         ...,
         description="Academic Program of the issuant of the file.",
     )
     valid_id_file_type: Optional[ValidIdFileType] = Field(
         ..., description="Type of valid ID file"
     )
-    borrower_date_of_birth: Optional[date] = Field(
+    date_of_birth: Optional[date] = Field(
         ...,
         description="Date of birth of the owner of the id. This is typically prefixed by either the word Date of Birth or Birthdate in the file.",
     )
-    borrower_place_of_birth: Optional[str] = Field(
+    place_of_birth: Optional[str] = Field(
         ...,
         description="Place of birth of the owner of the id. This is typically prefixed by either the word Place of Birth or Birthplace in the file.",
     )
     valid_id_number: Optional[str] = Field(
         ...,
-        description="Id Number as written in the file. This is typically prefixed by either the word ID Number or ID No. or Passport No. in the file. ",
+        description="Id Number as written in the file. This is typically prefixed by either the word ID Number or ID No. or Passport No. in the file. Only find for this in these fields, do not confuse valid id number with any other stray text in the image",
     )
     nationality: Optional[str] = Field(
         ...,
         description="Nationality of the owner of the id. This is typically Filipino if the ID file type is from the Philippines.",
     )
-    borrower_gender: Optional[Gender] = Field(
+    gender: Optional[Gender] = Field(
         ...,
         description="Gender of the owner of the id. This is typically prefixed by either the word Sex or Gender in the file.",
     )
-    borrower_sss_number: Optional[str] = Field(
+    sss_number: Optional[str] = Field(
         ...,
         description="Social Security Number of the owner of the id. This is typically prefixed by either the word SSS Number or SSS in the file.",
     )
-    borrower_tin_number: Optional[str] = Field(
+    tin_number: Optional[str] = Field(
         ...,
         description="Tax Identification Number of the owner of the id. This is typically prefixed by either the word TIN Number or TIN in the file.",
     )
     marital_status: Optional[MaritalStatus] = Field(
         ...,
         description="Marital Status of the owner of the id. This is typically prefixed by either the word Marital Status or Civil Status in the file.",
+    )
+
+    issuing_authority: Optional[str] = Field(
+        ...,
+        description="Issuing body of the valid id file, this is usually under or beside the words 'Issuing Authority' or similar.",
+    )
+
+    date_issued: Optional[str] = Field(
+        ...,
+        description="The date when the valid id file was issued, this is usually beside or under the words 'date issued', 'date of issue', or similar.",
     )
