@@ -120,3 +120,8 @@ class ValidIdFileModel(BaseModel):
         ...,
         description="The date when the valid id file was issued, this is usually beside or under the words 'date issued', 'date of issue', or similar.",
     )
+
+    weight: Optional[str] = Field(
+        ...,
+        description="Weight of the issuant of the file. This is usually seen next to 'weight' in the file",
+    )
