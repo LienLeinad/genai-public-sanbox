@@ -31,6 +31,7 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", None)
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", None)
 # Application definition
 
 INSTALLED_APPS = [
@@ -42,6 +43,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django_extensions",
     "ai_ocr",
+    "vehicle_eligibility",
 ]
 
 MIDDLEWARE = [
